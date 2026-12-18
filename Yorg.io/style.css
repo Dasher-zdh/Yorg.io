@@ -1,0 +1,72 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #11151b;
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+canvas {
+  display: block;
+  touch-action: none;
+}
+
+#mobile-controls {
+  display: none;
+}
+
+@media (pointer: coarse), (max-width: 720px) {
+  #mobile-controls {
+    display: block;
+    position: fixed;
+    z-index: 10;
+    top: 198px;
+    left: 8px;
+    right: 8px;
+    padding: 6px;
+    color: #f2f4f7;
+    background: rgba(17, 21, 27, 0.94);
+    border: 1px solid #596575;
+    border-radius: 8px;
+    font: 12px/1.2 sans-serif;
+    box-sizing: border-box;
+  }
+
+  .build-hint {
+    padding: 2px 4px 6px;
+    color: #c4ccd6;
+    text-align: center;
+  }
+
+  .build-row {
+    display: flex;
+    gap: 6px;
+  }
+
+  .build-row button {
+    flex: 1 1 0;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 4px 2px;
+    color: #101318;
+    background: #d6e0ea;
+    border: 1px solid #f5f7fa;
+    border-radius: 5px;
+    font: 600 12px/1.1 sans-serif;
+    touch-action: manipulation;
+  }
+
+  .build-row button:focus-visible {
+    outline: 3px solid #ffc857;
+    outline-offset: 2px;
+  }
+
+  .build-row button[aria-pressed="true"] {
+    color: #fff;
+    background: #3478b9;
+    border-color: #9dd2ff;
+  }
+}

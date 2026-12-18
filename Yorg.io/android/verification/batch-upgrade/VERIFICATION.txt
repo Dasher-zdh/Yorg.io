@@ -1,0 +1,57 @@
+Task: Restore the original same-type, same-level batch-upgrade action on Android mobile.
+Changed branch/field: mobile BuildingTooltipUI adds a localized “全部升级” button; its handler calls upgradeBuilding(currentEntity, true, false). Existing upgradeBuilding and upgradeBuildingSingle legality/payment logic is unchanged. Desktop Shift/Alt behavior is unchanged.
+
+Artifacts:
+MODIFIED_FILE=/opt/gogo/Yorg.io/android/official/game/bundle.js
+DIFF_FILE=/opt/gogo/Yorg.io/android/verification/batch-upgrade.diff
+VERIFICATION.txt=/opt/gogo/Yorg.io/android/verification/batch-upgrade/VERIFICATION.txt
+ROLLBACK.sh=/opt/gogo/Yorg.io/android/verification/batch-upgrade/ROLLBACK.sh
+
+BASELINE
+Exact command: node android/verification/test-mobile-batch-upgrade.js android/verification/batch-upgrade-baseline/bundle.js baseline
+Input: /opt/gogo/Yorg.io/android/verification/batch-upgrade-baseline/bundle.js
+Literal output: PASS: baseline keeps batch upgrades on the original keyboard-only Shift path
+Exit status: 0
+
+MODIFIED
+Exact command: node android/verification/test-mobile-batch-upgrade.js android/official/game/bundle.js modified android/verification/batch-upgrade-baseline/bundle.js
+Input: /opt/gogo/Yorg.io/android/official/game/bundle.js and /opt/gogo/Yorg.io/android/verification/batch-upgrade-baseline/bundle.js
+Literal output: PASS: mobile batch button is localized, requirement-gated, priced for same-type/same-level buildings, and calls the original batch-upgrade API; normal upgrade and desktop layout stay intact
+Exit status: 0
+
+ROLLBACK
+Exact command: bash android/verification/batch-upgrade/ROLLBACK.sh android/verification/batch-upgrade-rollback-test/bundle.js android/verification/batch-upgrade-baseline/bundle.js
+Input: rollback test copy /opt/gogo/Yorg.io/android/verification/batch-upgrade-rollback-test/bundle.js, restored from baseline /opt/gogo/Yorg.io/android/verification/batch-upgrade-baseline/bundle.js
+Literal output: PASS: rollback copy restored baseline; active Bundle was not modified
+Exit status: 0
+Restored behavior/status: rollback test copy matches baseline byte-for-byte (cmp exit status 0; SHA-256 9aeafed575293d22929e8a4754cffc229aeade4cb68a09617d2cca3202652883). Active MODIFIED_FILE remains changed (SHA-256 cdff216e7f5f05d20068a75510a0a209b501946440617526208b18e144a6fcef).
+
+Regression checks (all exit status 0):
+- node --check android/official/game/bundle.js
+- node android/verification/test-touch.js android/official/game/bundle.js
+- node android/verification/test-placement.js android/official/game/bundle.js
+- node android/verification/test-minimap-tap-zoom.js android/official/game/bundle.js
+- node android/verification/test-minimap-fit-centering.js android/official/game/bundle.js
+- node android/verification/test-zoom-range.js android/official/game/bundle.js modified
+- node android/verification/test-resource-flow.js android/official/game/bundle.js
+- node android/verification/test-resource-transport.js android/official/game/bundle.js
+- node android/verification/test-resource-transport-parity.js android/official/game/bundle.js
+- node android/verification/test-advanced-ui-mobile.js android/official/game/bundle.js modified
+- node android/verification/test-skill-tree-zoom-occlusion.js android/official/game/bundle.js modified
+- node android/verification/test-android-runtime-gate.js android/official/game/bundle.js
+- node android/verification/test-android-save-icon.js android
+- node android/verification/test-android-worker-mode.js android/official/game/bundle.js
+
+Build:
+Exact command: ./android/build-android.sh
+Input: android/official/game and Android app resources/source
+Literal result: APK: /opt/gogo/Yorg.io/android/app/build/outputs/apk/debug/app-debug.apk; apksigner reported v1=true, v2=true, v3=true
+Exit status: 0
+APK: /opt/gogo/Yorg.io/android/app/build/outputs/apk/debug/app-debug.apk
+APK SHA-256: 556dbb4210db5f0e0cecdf329990b7309261d30b0cb819e345d5cf7a998b7a53
+Source Bundle SHA-256: cdff216e7f5f05d20068a75510a0a209b501946440617526208b18e144a6fcef
+Embedded APK Bundle SHA-256: cdff216e7f5f05d20068a75510a0a209b501946440617526208b18e144a6fcef
+
+Diff generation:
+Exact command: diff -u android/verification/batch-upgrade-baseline/bundle.js android/official/game/bundle.js > android/verification/batch-upgrade.diff
+Result: diff file created, 4,455,906 bytes. diff exit status 1 means differences were found and written.

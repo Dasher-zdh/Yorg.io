@@ -1,0 +1,7 @@
+android/build/
+android/app/build/
+android/.debug.keystore
+android/verification/*.patch
+android/verification/VERIFICATION.txt
+android/verification/ROLLBACK.sh
+android/verification/ARTIFACT_INDEX.txt

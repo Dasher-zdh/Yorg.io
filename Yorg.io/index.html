@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#11151b" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <script src="p5.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="style.css" />
+    <meta charset="utf-8" />
+    <script src="GeneralFunctions.js"></script>
+    <script src="Zombie.js"></script>
+    <script src="Tower.js"></script>
+    <script src="DefenseTowers.js"></script>
+    <script src="Ore.js"></script>
+    <script src="Mine.js"></script>
+    <script src="MouseEvents.js"></script>
+  </head>
+  <body>
+    <div id="mobile-controls" aria-label="建造控制">
+      <div class="build-hint" aria-live="polite">选择建筑，然后点击空地。</div>
+      <div class="build-row">
+        <button type="button" data-build="C">炮台</button>
+        <button type="button" data-build="F">工厂</button>
+        <button type="button" data-build="M">矿场</button>
+        <button type="button" data-build="S">弹药</button>
+        <button type="button" data-build="W">城墙</button>
+      </div>
+    </div>
+    <script src="sketch.js"></script>
+  </body>
+</html>

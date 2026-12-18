@@ -1,0 +1,14 @@
+# Focused diff: restore mobile button hover detection before touch down
+
+--- android/verification/pre-skill-tree-close.bundle.js
++++ android/official/game/bundle.js
+@@ MouseTracker.handleTouchClick single-finger start
+-2===this.touchMode||(this.handleTouchMove(e,!1),this.touchCount=i,this.touchMode=1,this.onMouseDown.dispatch())
++2===this.touchMode||(this.handleTouchMove(e),this.touchCount=i,this.touchMode=1,this.onMouseDown.dispatch())
+
+Reason:
+- The mobile touch path previously suppressed the onMouseMove dispatch on touchstart.
+- The InputManager therefore did not set a button's isMouseOver state before onInputDown.
+- Button.onInputUp rejected the release because isMouseOver was false, so the skill-tree close callback did not run.
+- Single-finger touchstart now updates hover state before dispatching onMouseDown.
+- Two-finger transition still suppresses movement and dispatches onMouseUp to end the current drag.
